@@ -303,7 +303,23 @@ export class EmployeeDashboardComponent implements OnInit, OnDestroy {
   // ==============================
   // MEAL TIME VALIDATION
   // ==============================
+toastMessage = '';
+toastType: 'success' | 'error' = 'success';
+showToast = false;
 
+private toastTimeout: any;
+
+showNotification(message: string, type: 'success' | 'error' = 'success'): void {
+  this.toastMessage = message;
+  this.toastType = type;
+  this.showToast = true;
+
+  clearTimeout(this.toastTimeout);
+
+  this.toastTimeout = setTimeout(() => {
+    this.showToast = false;
+  }, 3000);
+}
   isMealAvailable(mealTypeId: number): boolean {
 
     const now = new Date();
@@ -316,7 +332,7 @@ export class EmployeeDashboardComponent implements OnInit, OnDestroy {
     } = {
 
       1: [8 * 60 + 30, 11 * 60 + 30], // Breakfast
-      2: [12 * 60 , 14 * 60],    // Lunch
+      2: [12 * 60 , 16 * 60],    // Lunch
       3: [17 * 60, 18 * 60 + 30]     // Evening Snacks
 
     };
@@ -354,34 +370,31 @@ export class EmployeeDashboardComponent implements OnInit, OnDestroy {
   // CART
   // ==============================
 
-  addToCart(item: MenuItem): void {
+addToCart(item: MenuItem): void {
 
-    // Yesterday's menu is view-only
-    if (this.activeMenu !== 'today') {
-
-      alert('You can only order from today\'s menu.');
-
-      return;
-
-    }
-
-    // Check ordering window
-    if (!this.isMealAvailable(Number(item.mealTypeId))) {
-
-      alert(
-        this.getMealAvailabilityMessage(Number(item.mealTypeId))
-      );
-
-      return;
-
-    }
-
-    this.cartService.addToCart(item);
-
-    alert(`${item.foodName} added to cart!`);
-
+  if (this.activeMenu !== 'today') {
+    this.showNotification(
+      'You can only order from today\'s menu.',
+      'error'
+    );
+    return;
   }
 
+  if (!this.isMealAvailable(Number(item.mealTypeId))) {
+    this.showNotification(
+      this.getMealAvailabilityMessage(Number(item.mealTypeId)),
+      'error'
+    );
+    return;
+  }
+
+  this.cartService.addToCart(item);
+
+  this.showNotification(
+    `${item.foodName} added to cart!`,
+    'success'
+  );
+}
   // ==============================
   // GREETING
   // ==============================
@@ -568,5 +581,16 @@ export class EmployeeDashboardComponent implements OnInit, OnDestroy {
     return [...ongoing, ...collected];
 
   }
+// Total quantity of items in cart
+get cartItemCount(): number {
+  return this.cartService.getCartItems().reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+}
 
+// Total cart amount
+get cartTotal(): number {
+  return this.cartService.getTotal();
+}
 }

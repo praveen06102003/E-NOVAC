@@ -1,4 +1,18 @@
+<!-- TOAST NOTIFICATION -->
+<div
+  class="toast-notification"
+  *ngIf="showToast"
+  [ngClass]="toastType">
 
+  <span class="toast-icon">
+    {{ toastType === 'success' ? '✓' : '!' }}
+  </span>
+
+  <span class="toast-message">
+    {{ toastMessage }}
+  </span>
+
+</div>
 <div class="dashboard-layout">
 
   <!-- SIDEBAR -->
@@ -71,9 +85,13 @@
 
       <div class="header-right">
 
-        <button class="cart-button" routerLink="/cart">
-          🛒 Cart
-        </button>
+<button class="cart-button" routerLink="/cart">
+  🛒 Cart
+
+  <span class="cart-count" *ngIf="cartItemCount > 0">
+    {{ cartItemCount }}
+  </span>
+</button>
 
         <div class="profile-section">
 
