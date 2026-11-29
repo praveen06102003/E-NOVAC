@@ -482,113 +482,137 @@
 
       </div>
 
+<!-- ====================================== -->
+<!-- EXISTING MENU ITEMS -->
+<!-- ====================================== -->
 
-      <!-- ====================================== -->
-      <!-- EXISTING MENU ITEMS -->
-      <!-- ====================================== -->
+<div class="section-heading menu-list-heading">
+  <div>
+    <span class="section-label">CURRENT MENU</span>
+    <h2>Today's Menu Items</h2>
+    <p>Choose a category to view and manage its food items.</p>
+  </div>
+</div>
 
-      <div class="section-heading menu-list-heading">
+<!-- MEAL CATEGORY BUTTONS -->
+<div class="category-list">
 
-        <div>
-          <span class="section-label">CURRENT MENU</span>
+  <button
+    type="button"
+    class="category-button"
+    [class.selected]="selectedManageMealTypeId === 1"
+    (click)="filterManageMenu(1)">
+    ☕ Breakfast
+  </button>
 
-          <h2>Today's Menu Items</h2>
+  <button
+    type="button"
+    class="category-button"
+    [class.selected]="selectedManageMealTypeId === 2"
+    (click)="filterManageMenu(2)">
+    🍛 Lunch
+  </button>
 
-          <p>
-            View and manage your existing food items.
-          </p>
-        </div>
+  <button
+    type="button"
+    class="category-button"
+    [class.selected]="selectedManageMealTypeId === 3"
+    (click)="filterManageMenu(3)">
+    🥪 Evening Snacks
+  </button>
+
+</div>
+
+<!-- MENU LOADING -->
+<div *ngIf="isMenuLoading" class="menu-message">
+  Loading menu items...
+</div>
+
+<!-- EMPTY CATEGORY -->
+<div
+  *ngIf="
+    !isMenuLoading &&
+    filteredManageMenuItems.length === 0
+  "
+  class="menu-message">
+
+  No food items available in this category.
+
+</div>
+
+<!-- FILTERED MENU GRID -->
+<div
+  class="food-grid"
+  *ngIf="
+    !isMenuLoading &&
+    filteredManageMenuItems.length > 0
+  ">
+
+  <div
+    class="food-card"
+    *ngFor="let item of filteredManageMenuItems">
+
+    <!-- FOOD IMAGE -->
+    <div class="food-image">
+
+      <span class="food-tag">
+        {{ item.mealType?.mealTypeName || 'Meal' }}
+      </span>
+
+      <img
+        [src]="getFoodImage(item.foodName)"
+        [alt]="item.foodName"
+        class="food-image"
+      />
+
+    </div>
+
+    <!-- FOOD DETAILS -->
+    <div class="food-details">
+
+      <h3>{{ item.foodName }}</h3>
+
+      <p>
+        {{ item.description || 'Freshly prepared meal.' }}
+      </p>
+
+      <div class="food-footer">
+
+        <strong>
+          ₹{{ item.price | number:'1.2-2' }}
+        </strong>
+
+      </div>
+
+      <!-- EDIT / DELETE ACTIONS -->
+      <div class="menu-item-actions">
+
+        <button
+          type="button"
+          class="edit-button"
+          (click)="editMenuItem(item)">
+
+          ✎ Edit
+
+        </button>
+
+        <button
+          type="button"
+          class="delete-button"
+          (click)="deleteMenuItem(item.menuItemId)">
+
+          🗑 Delete
+
+        </button>
 
       </div>
 
+    </div>
 
-      <!-- MENU LOADING -->
-      <div *ngIf="isMenuLoading" class="menu-message">
-        Loading menu items...
-      </div>
+  </div>
 
+</div>
 
-      <!-- EMPTY MENU -->
-      <div
-        *ngIf="!isMenuLoading && menuItems.length === 0"
-        class="menu-message">
-
-        No menu items available for today.
-
-      </div>
-
-
-      <!-- MENU GRID -->
-      <div
-        class="food-grid"
-        *ngIf="!isMenuLoading && menuItems.length > 0">
-
-        <div
-          class="food-card"
-          *ngFor="let item of menuItems">
-
-          <!-- FOOD IMAGE -->
-          <div class="food-image">
-
-            <span class="food-tag">
-              {{ item.mealType?.mealTypeName || 'Meal' }}
-            </span>
-
-<img
-  [src]="getFoodImage(item.foodName)"
-  [alt]="item.foodName"
-  class="food-image"
-/>
-
-          </div>
-
-
-          <!-- FOOD DETAILS -->
-          <div class="food-details">
-
-            <h3>{{ item.foodName }}</h3>
-
-            <p>
-              {{ item.description || 'Freshly prepared meal.' }}
-            </p>
-
-            <div class="food-footer">
-
-              <strong>
-                ₹{{ item.price | number:'1.2-2' }}
-              </strong>
-
-            </div>
-
-
-            <!-- EDIT / DELETE ACTIONS -->
-            <div class="menu-item-actions">
-
-              <button
-                type="button"
-                class="edit-button"
-                (click)="editMenuItem(item)">
-
-                ✎ Edit
-
-              </button>
-
-              <button
-                type="button"
-                class="delete-button"
-                (click)="deleteMenuItem(item.menuItemId)">
-
-                🗑 Delete
-
-              </button>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
 
     </section>
 

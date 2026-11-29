@@ -427,7 +427,41 @@
 /* =========================================
    MENU SECTION
 ========================================= */
+/* Add to Cart button */
+.add-to-cart-btn {
+  min-width: 145px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 9px;
+  background: #159f91;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
 
+/* Hover effect */
+.add-to-cart-btn:not(:disabled):hover {
+  background: #118477;
+  transform: translateY(-1px);
+}
+
+/* Disabled state */
+.add-to-cart-btn:disabled {
+  background: #e8eaed;
+  color: #8b9098;
+  border: 1px solid #d5d9df;
+  cursor: not-allowed;
+  opacity: 1;
+  transform: none;
+}
+.category-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
 .section-heading {
   display: flex;
   align-items: center;

@@ -211,18 +211,28 @@ saveMenuItem(): void {
   this.isMenuLoading = true;
   this.menuMessage = '';
 
-  const request = this.editingMenuItemId
+  // Remember the selected category before resetting the form
+  const savedMealTypeId = Number(this.newMenuItem.mealTypeId);
+
+  const isEditing = this.editingMenuItemId !== null;
+
+  const request = isEditing
     ? this.menuService.updateMenuItem(
-        this.editingMenuItemId,
+        this.editingMenuItemId!,
         this.newMenuItem
       )
     : this.menuService.addMenuItem(this.newMenuItem);
 
   request.subscribe({
+
     next: () => {
-      this.menuMessage = this.editingMenuItemId
+
+      this.menuMessage = isEditing
         ? 'Menu item updated successfully!'
         : 'Menu item added successfully!';
+
+      // Automatically select the item's category
+      this.selectedManageMealTypeId = savedMealTypeId;
 
       this.editingMenuItemId = null;
 
@@ -236,24 +246,44 @@ saveMenuItem(): void {
       };
 
       this.loadMenuItems();
+
     },
+
     error: error => {
+
       console.error(error);
+
       this.menuMessage = 'Unable to save menu item.';
+
       this.isMenuLoading = false;
+
     }
+
   });
+
 }
 loadMenuItems(): void {
   this.isMenuLoading = true;
 
   this.menuService.getTodayMenu().subscribe({
     next: items => {
+
       this.menuItems = [...items].sort(
-  (a, b) => b.menuItemId - a.menuItemId
-);
+        (a, b) => b.menuItemId - a.menuItemId
+      );
+
+      // Keep the selected category if items exist
+      if (
+        !this.menuItems.some(
+          item => Number(item.mealTypeId) === this.selectedManageMealTypeId
+        )
+      ) {
+        this.selectedManageMealTypeId = 1;
+      }
+
       this.isMenuLoading = false;
     },
+
     error: error => {
       console.error(error);
       this.menuMessage = 'Unable to load menu items.';
@@ -262,7 +292,11 @@ loadMenuItems(): void {
   });
 }
 editMenuItem(item: MenuItem): void {
+
   this.editingMenuItemId = item.menuItemId;
+
+  // Automatically switch to the item's category
+  this.selectedManageMealTypeId = Number(item.mealTypeId);
 
   this.newMenuItem = {
     menuDate: item.menuDate.substring(0, 10),
@@ -275,15 +309,17 @@ editMenuItem(item: MenuItem): void {
 
   this.menuMessage = '';
 
-  // Automatically scroll to the edit form
   setTimeout(() => {
+
     const form = document.getElementById('menu-form');
 
     form?.scrollIntoView({
       behavior: 'smooth',
       block: 'start'
     });
+
   }, 100);
+
 }
 deleteMenuItem(id: number): void {
   if (!confirm('Are you sure you want to delete this menu item?')) {
@@ -302,7 +338,13 @@ deleteMenuItem(id: number): void {
   });
 }
 cancelEdit(): void {
+
+  // Return to the category of the item being edited
+  this.selectedManageMealTypeId =
+    Number(this.newMenuItem.mealTypeId) || 1;
+
   this.editingMenuItemId = null;
+
   this.menuMessage = '';
 
   this.newMenuItem = {
@@ -313,6 +355,7 @@ cancelEdit(): void {
     price: 0,
     isAvailable: true
   };
+
 }
 get ongoingOrders(): any[] {
   return this.activeOrders.filter(
@@ -323,6 +366,17 @@ get ongoingOrders(): any[] {
 get collectedOrders(): any[] {
   return this.activeOrders.filter(
     order => order.orderStatus === 'Collected'
+  );
+}
+selectedManageMealTypeId: number = 1;
+
+filterManageMenu(mealTypeId: number): void {
+  this.selectedManageMealTypeId = mealTypeId;
+}
+
+get filteredManageMenuItems(): MenuItem[] {
+  return this.menuItems.filter(
+    item => Number(item.mealTypeId) === this.selectedManageMealTypeId
   );
 }
 }

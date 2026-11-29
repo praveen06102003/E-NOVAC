@@ -106,7 +106,7 @@
             YOUR CAFETERIA, MADE SIMPLE
           </span>
 
-          <h1>Hello, {{ employeeName }}! 👋</h1>
+          <h1>{{ greeting }}, {{ employeeName }}! 👋</h1>
 
           <p>
             Hungry? Explore today's menu and order your favourite meals.
@@ -217,33 +217,33 @@
       <div class="category-list"
            *ngIf="activeMenu === 'today' || activeMenu === 'yesterday'">
 
-        <button
+        <!-- <button
           class="category-button"
           [class.selected]="selectedMealTypeId === null"
           (click)="filterMenu(null)">
           All Meals
-        </button>
+        </button> -->
 
-        <button
-          class="category-button"
-          [class.selected]="selectedMealTypeId === 1"
-          (click)="filterMenu(1)">
-          ☕ Breakfast
-        </button>
+<button
+  class="category-button"
+  [class.selected]="selectedMealTypeId === 1"
+  (click)="filterMenu(1)">
+  ☕ Breakfast
+</button>
 
-        <button
-          class="category-button"
-          [class.selected]="selectedMealTypeId === 2"
-          (click)="filterMenu(2)">
-          🍛 Lunch
-        </button>
+<button
+  class="category-button"
+  [class.selected]="selectedMealTypeId === 2"
+  (click)="filterMenu(2)">
+  🍛 Lunch
+</button>
 
-        <button
-          class="category-button"
-          [class.selected]="selectedMealTypeId === 3"
-          (click)="filterMenu(3)">
-          🥪 Evening Snacks
-        </button>
+<button
+  class="category-button"
+  [class.selected]="selectedMealTypeId === 3"
+  (click)="filterMenu(3)">
+  🥪 Evening Snacks
+</button>
 
       </div>
 
@@ -325,11 +325,16 @@
               </strong>
 
 <button
-  *ngIf="activeMenu === 'today'"
-  class="add-button"
-  (click)="addToCart(item)"
-  type="button">
-  Add to Cart
+  class="add-to-cart-btn"
+  [disabled]="activeMenu !== 'today' || !isMealAvailable(item.mealTypeId)"
+  (click)="addToCart(item)">
+
+  {{ activeMenu !== 'today'
+      ? 'Not Available'
+      : isMealAvailable(item.mealTypeId)
+        ? 'Add to Cart'
+        : 'Ordering Closed' }}
+
 </button>
 
 <span *ngIf="activeMenu === 'yesterday'" class="view-only-label">

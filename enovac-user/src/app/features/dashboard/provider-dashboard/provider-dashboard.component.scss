@@ -754,7 +754,35 @@
 /* =================================
    TODAY'S MENU - FOOD CARDS
 ================================= */
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
 
+.category-button {
+  padding: 12px 22px;
+  border: 1px solid #dce1e8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #344054;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.category-button:hover {
+  border-color: #159f91;
+  color: #159f91;
+}
+
+.category-button.selected {
+  background: #159f91;
+  color: #ffffff;
+  border-color: #159f91;
+}
 .food-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
